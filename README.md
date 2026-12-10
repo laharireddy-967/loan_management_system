@@ -1,63 +1,61 @@
-# Loan Management System
+# Loan Manager
 
-A simple React (Vite) + Supabase app to manage loans — built for a college exam.
-It supports Add (Create), List (Read), Status Update, and Delete, with a live EMI
-calculator, status filter, search, and summary cards.
+A pure HTML, CSS, and JavaScript loan management website with Supabase.
+It does not use React, Vite, TypeScript, or a UI framework.
 
-## 1. Run the project
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (usually http://localhost:5173).
+Open `http://127.0.0.1:5173/`.
 
-## 2. SQL to run first (already applied)
+The local server reads the public Supabase values from `.env` and serves
+`/config.js`. The `.env` file is ignored by Git.
 
-Run this in the Supabase SQL Editor before starting the app:
+## Files
 
-```sql
--- Create the loans table
-CREATE TABLE IF NOT EXISTS loans (
-  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  borrower_name text NOT NULL,
-  phone text NOT NULL,
-  amount numeric NOT NULL,
-  interest_rate numeric NOT NULL DEFAULT 0,
-  tenure_months integer NOT NULL,
-  purpose text NOT NULL DEFAULT 'Personal',
-  status text NOT NULL DEFAULT 'Pending',
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+- `index.html` — page structure and scripts.
+- `styles.css` — all layout, theme, form, table, and responsive styles.
+- `app.js` — authentication, pages, Supabase calls, validation, and UI logic.
+- `server.mjs` — simple Node static server with no third-party packages.
+- `scripts/setup-supabase.mjs` — Supabase database and Auth setup.
+- `supabase-upgrade.sql` — database upgrade SQL.
+- `.env.example` — environment variable names.
+- `vercel.json` — route rewrite for static deployment.
 
--- Enable Row Level Security
-ALTER TABLE loans ENABLE ROW LEVEL SECURITY;
+## Features
 
--- Allow the anon (demo) role to read, insert, update and delete
-GRANT SELECT, INSERT, UPDATE, DELETE ON loans TO anon, authenticated;
+- Email/password sign-up and sign-in.
+- Six-digit email OTP verification and resend countdown.
+- Session restore and sign-out.
+- Dashboard summaries.
+- Loan add, edit, view, delete, filter, search, sort, pagination, and CSV export.
+- EMI calculation.
+- Payment recording, history, and balances.
+- Dark mode.
+- Custom confirmation modal and toast messages.
 
-CREATE POLICY "Anyone can view loans" ON loans
-  FOR SELECT TO anon, authenticated USING (true);
+## Supabase setup
 
-CREATE POLICY "Anyone can add loans" ON loans
-  FOR INSERT TO anon, authenticated WITH CHECK (true);
+Create `.env.local` with:
 
-CREATE POLICY "Anyone can edit loans" ON loans
-  FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true);
-
-CREATE POLICY "Anyone can delete loans" ON loans
-  FOR DELETE TO anon, authenticated USING (true);
+```text
+SUPABASE_ACCESS_TOKEN=your-personal-access-token
+SUPABASE_PROJECT_REF=your-project-ref
+SITE_URL=http://localhost:5173
+REDIRECT_URLS=http://localhost:5173
 ```
 
-Note: these policies allow full access for everyone — they are for the exam demo only.
+Then run:
 
-## 3. What each file does
+```bash
+npm run setup:supabase
+```
 
-- `src/main.jsx` — starts React and renders the App into the page.
-- `src/App.jsx` — the main component: loads all loans from Supabase and lays out the page.
-- `src/supabaseClient.js` — creates the single shared Supabase connection using the URL and anon key.
-- `src/components/LoanForm.jsx` — the Add Loan form with validation, the EMI formula, and the live EMI preview.
-- `src/components/LoanList.jsx` — the loans table with the status dropdown (update), delete button, filter, and search.
-- `src/components/Summary.jsx` — the four summary cards (total loans, total lent, pending, closed).
-- `src/App.css` — all styling: layout with flexbox/grid, hover effects, and mobile responsiveness.
+The setup script writes the public URL and anon key to `.env`.
+
+The free built-in Supabase email service has a low hourly limit. If OTP emails
+stop arriving, configure custom SMTP (for example, Gmail SMTP) in Supabase.
