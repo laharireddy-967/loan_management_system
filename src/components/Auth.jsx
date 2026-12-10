@@ -110,7 +110,15 @@ export default function Auth({ onSignedIn }) {
       // The email is now verified and the session is active.
       onSignedIn();
     } catch (err) {
-      setError('That code did not work. ' + err.message);
+      // Give friendly messages for the most common code problems.
+      const msg = (err.message || '').toLowerCase();
+      if (msg.includes('expired')) {
+        setError('That code has expired. Use "Resend code" below and try the new one.');
+      } else if (msg.includes('invalid') || msg.includes('not found')) {
+        setError('That code is not correct. Check the email again and retype it.');
+      } else {
+        setError('That code did not work. ' + err.message);
+      }
     } finally {
       setBusy(false);
     }
@@ -164,8 +172,15 @@ export default function Auth({ onSignedIn }) {
         <section className="card auth-card">
           <h2>Enter Verification Code</h2>
           <p className="otp-hint">
-            We sent a 6-digit code to <strong>{email}</strong>. Check your
-            inbox (and spam folder) and enter the code below.
+            We sent a confirmation email to <strong>{email}</strong>. Check
+            your inbox (and spam folder).
+            <br />
+            <strong>Option 1:</strong> if the email shows a 6-digit code, type
+            it below and click Verify Email.
+            <br />
+            <strong>Option 2:</strong> if the email shows a confirmation link
+            instead, just click that link — you will be signed in
+            automatically.
           </p>
 
           <form onSubmit={handleVerifyOtp}>
