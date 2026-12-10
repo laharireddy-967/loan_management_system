@@ -35,6 +35,96 @@ body {
   color: #d7e5ea;
 }
 
+/* Header variant with the user box on the right side. */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* The signed-in user's email and sign out button. */
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-email {
+  color: #d7e5ea;
+  font-size: 14px;
+}
+
+/* Sign out button: lighter style that fits the blue header. */
+.btn-signout {
+  margin-top: 0;
+  padding: 8px 16px;
+  background-color: #ffffff;
+  color: #1e5f74;
+  font-size: 14px;
+}
+
+.btn-signout:hover {
+  background-color: #eaf3f5;
+}
+
+/* ===== Sign in / sign up page ===== */
+
+/* Narrower card centered on the screen. */
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #3e4c59;
+  margin-bottom: 16px;
+}
+
+.auth-card input {
+  padding: 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff;
+  color: #1f2933;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: #1e5f74;
+}
+
+/* Small text under the form with the switch link. */
+.auth-switch {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #6b7a87;
+  text-align: center;
+}
+
+/* Link-style button used to switch between Sign In and Sign Up. */
+.btn-link {
+  margin-top: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #1e5f74;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  background: none;
+  color: #164a5a;
+}
+
 /* White cards used for the form and the table. */
 .card {
   background-color: #ffffff;
@@ -291,6 +381,12 @@ tbody tr:hover {
 
   .header h1 {
     font-size: 22px;
+  }
+
+  /* Stack the header text above the user box on small screens. */
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .summary-value {
