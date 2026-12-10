@@ -1,0 +1,299 @@
+/* ===== Loan Management System styles ===== */
+
+/* Basic page setup: font, colors, background. */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2933;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Center the whole app with a maximum width. */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Blue header at the top. */
+.header {
+  background-color: #1e5f74;
+  color: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0 0 4px 0;
+  font-size: 26px;
+}
+
+.header p {
+  margin: 0;
+  color: #d7e5ea;
+}
+
+/* White cards used for the form and the table. */
+.card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #1e5f74;
+}
+
+/* ===== Summary cards ===== */
+
+/* Flexbox row for the four summary cards. */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  flex: 1 1 200px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-label {
+  font-size: 13px;
+  color: #6b7a87;
+}
+
+.summary-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e5f74;
+}
+
+/* ===== Form ===== */
+
+/* Two-column grid of inputs on wide screens, one column on small screens. */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #3e4c59;
+}
+
+.form-grid input,
+.form-grid select {
+  padding: 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff;
+  color: #1f2933;
+}
+
+/* Highlight the field the user is typing in. */
+.form-grid input:focus,
+.form-grid select:focus {
+  outline: none;
+  border-color: #1e5f74;
+}
+
+/* Big EMI preview box under the form. */
+.emi-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background-color: #eaf3f5;
+  border: 1px dashed #1e5f74;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.emi-box strong {
+  font-size: 20px;
+  color: #1e5f74;
+}
+
+/* Submit button. */
+button {
+  margin-top: 16px;
+  padding: 10px 22px;
+  background-color: #1e5f74;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Hover effect on buttons. */
+button:hover {
+  background-color: #164a5a;
+}
+
+button:disabled {
+  background-color: #9db4bd;
+  cursor: not-allowed;
+}
+
+/* Red delete button variant. */
+.btn-delete {
+  background-color: #c0392b;
+  margin-top: 0;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.btn-delete:hover {
+  background-color: #96281b;
+}
+
+/* Success and error messages. */
+.message {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.message.error {
+  background-color: #fdecea;
+  color: #b03a2e;
+}
+
+.message.success {
+  background-color: #e8f6ef;
+  color: #1e7e50;
+}
+
+/* ===== Table ===== */
+
+/* Toolbar holding the filter and search controls. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #3e4c59;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 8px 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff;
+  color: #1f2933;
+}
+
+/* Allow horizontal scrolling of the table on small screens. */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4e7eb;
+  white-space: nowrap;
+}
+
+th {
+  background-color: #eaf3f5;
+  color: #1e5f74;
+}
+
+/* Hover effect on table rows. */
+tbody tr:hover {
+  background-color: #f0f6f8;
+}
+
+.empty-row {
+  text-align: center;
+  color: #6b7a87;
+  padding: 24px;
+}
+
+/* Status dropdown with a color per status. */
+.status {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd2d9;
+  font-size: 13px;
+  background-color: #ffffff;
+  color: #1f2933;
+}
+
+.status-pending {
+  background-color: #fdf3d7;
+  border-color: #e0b33e;
+  color: #7a5c07;
+}
+
+.status-approved {
+  background-color: #e8f6ef;
+  border-color: #58b58a;
+  color: #1e7e50;
+}
+
+.status-rejected {
+  background-color: #fdecea;
+  border-color: #d9847c;
+  color: #b03a2e;
+}
+
+.status-closed {
+  background-color: #e8ebee;
+  border-color: #9aa5b1;
+  color: #3e4c59;
+}
+
+/* ===== Mobile: stack form fields into one column. ===== */
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .summary-value {
+    font-size: 20px;
+  }
+}
